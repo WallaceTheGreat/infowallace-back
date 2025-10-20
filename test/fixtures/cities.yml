@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  city_name: MyText
+  postcode: 1
+  lat_coord: 1.5
+  long_coord: 1.5
+
+two:
+  city_name: MyText
+  postcode: 1
+  lat_coord: 1.5
+  long_coord: 1.5

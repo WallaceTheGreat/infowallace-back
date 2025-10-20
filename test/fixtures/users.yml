@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  city: one
+  first_name: MyText
+  last_name: MyText
+  nickname: MyText
+  email: MyText
+  passwd_digest: MyText
+
+two:
+  city: two
+  first_name: MyText
+  last_name: MyText
+  nickname: MyText
+  email: MyText
+  passwd_digest: MyText
