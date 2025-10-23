@@ -9,7 +9,14 @@ Rails.application.routes.draw do
   # root "posts#index"
   namespace :api do
     namespace :v1 do
-      resources :events, only: [:index]
+      resources :events, only: [:index, :show, :create, :update, :destroy]
+      resources :users, only: [:index, :show, :create, :update, :destroy] do
+          get :following, on: :member
+      end
+      resources :invoices, only: [:index, :show, :create, :update, :destroy]
+      resources :cities, only: [:index, :show] do
+          resources :events, only: [:index]
+      end
     end
   end
 end
