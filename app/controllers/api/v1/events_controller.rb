@@ -20,10 +20,12 @@ class Api::V1::EventsController < ApplicationController
 		picture = event.event_pictures.first
 
 		if picture.present?
-			render json: {
-				id: picture.id,
-				url: "#{request.base_url}/#{picture.img_path}"
-			}
+			image_path = Rails.root.join("public", picture.img_path)
+			if File.exist?(image_path)
+				send_file image_path, type: "image/jpeg", disposition: "inline"
+			else
+				render json: { error: "File not found" }, status: :not_found
+			end
 		else
 			render json: { error: "No picture found for this event" }, status: :not_found
 		end

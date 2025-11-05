@@ -98,9 +98,9 @@ events_types_link.each do |link|
 end
 
 event_pictures = [
-	{ event_id: 1, img_path: "/public/cat.jpg"},
-	{ event_id: 2, img_path: "/public/twins.jpg"},
-	{ event_id: 3, img_path: "/public/2026.jpg"}
+	{ event_id: 1, img_path: "cat.jpg"},
+	{ event_id: 2, img_path: "twins.jpg"},
+	{ event_id: 3, img_path: "2026.jpg"}
 ]
 
 event_pictures.each do |attr|
