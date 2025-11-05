@@ -12,5 +12,53 @@ class Api::V1::EventsController < ApplicationController
         end
 
         render json: @events.order(:event_date)
-    end
+	end
+
+	# GET /api/v1/events/:id/picture
+	def picture
+		event = Event.find(params[:id])
+		picture = event.event_pictures.first
+
+		if picture.present?
+			render json: {
+				id: picture.id,
+				url: "#{request.base_url}/#{picture.img_path}"
+			}
+		else
+			render json: { error: "No picture found for this event" }, status: :not_found
+		end
+	end
+
+	# POST /api/v1/events
+	def create
+		event = Event.new(event_params)
+
+		if event.save
+			if params[:img_path].present?
+				EventPicture.create!(
+					event: event,
+					img_path: params[:img_path]
+				)
+			end
+
+			render json: event, status: :created
+		else
+			render json: { errors: event.errors.full_messages }, status: :unprocessable_entity
+		end
+	end
+
+	private
+
+	def event_params
+		params.require(:event).permit(
+			:event_city_id,
+			:created_by_id,
+			:title,
+			:description,
+			:location,
+			:lat_coord,
+			:long_coord,
+			:event_date
+		)
+	end
 end

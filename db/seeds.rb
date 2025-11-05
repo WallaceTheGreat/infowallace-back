@@ -96,3 +96,14 @@ events_types_link.each do |link|
   etype = EventType.find_by!(type_label: link[:event_type_label])
   EventEvType.find_or_create_by!(event: event, event_type: etype)
 end
+
+event_pictures = [
+	{ event_id: 1, img_path: "/public/cat.jpg"},
+	{ event_id: 2, img_path: "/public/twins.jpg"},
+	{ event_id: 3, img_path: "/public/2026.jpg"}
+]
+
+event_pictures.each do |attr|
+	ePic = EventPicture.find_or_create_by!(event_id: attr[:event_id] , img_path: attr[:img_path])
+end
+
