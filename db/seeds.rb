@@ -17,7 +17,7 @@ end
 
 # --- Users ---
 users = [
-  { city_name: "Vannes", first_name: "Wallace", last_name: "TheGreat", nickname: "WallaceTheGreat", email: "will.ragueneau.dev@gmail.com" },
+  { city_name: "Vannes", first_name: "Wallace", last_name: "TheGreat", nickname: "WallaceTheGreat", email: "will.ragueneau.dev@gmail.com", pfp_path: "haddock-pfp.png" },
   { city_name: "Lorient", first_name: "Gromit", last_name: "TheDog", nickname: "GromitTheDog", email: "gromit.dev@proton.me" }
 ]
 
@@ -98,12 +98,12 @@ events_types_link.each do |link|
 end
 
 event_pictures = [
-	{ event_id: 1, img_path: "cat.jpg"},
-	{ event_id: 2, img_path: "twins.jpg"},
-	{ event_id: 3, img_path: "2026.jpg"}
+  { event_id: 1, img_path: "cat.jpg" },
+  { event_id: 2, img_path: "twins.jpg" },
+  { event_id: 3, img_path: "2026.jpg" }
 ]
 
 event_pictures.each do |attr|
-	ePic = EventPicture.find_or_create_by!(event_id: attr[:event_id] , img_path: attr[:img_path])
+  ePic = EventPicture.find_or_create_by!(event_id: attr[:event_id], img_path: attr[:img_path])
 end
 
