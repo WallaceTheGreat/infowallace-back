@@ -14,6 +14,7 @@ Rails.application.routes.draw do
 	  end
       resources :users, only: [:index, :show, :create, :update, :destroy] do
           get :following, on: :member
+          get :picture, on: :member
       end
       resources :invoices, only: [:index, :show, :create, :update, :destroy]
       resources :cities, only: [:index, :show] do
